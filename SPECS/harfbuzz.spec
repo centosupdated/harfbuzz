@@ -1,6 +1,6 @@
 Name:           harfbuzz
 Version:        0.9.20
-Release:        1%{?dist}
+Release:        3%{?dist}
 Summary:        Text shaping library
 
 License:        MIT
@@ -79,6 +79,12 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %{_libdir}/libharfbuzz-icu.so.*
 
 %changelog
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 0.9.20-3
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 0.9.20-2
+- Mass rebuild 2013-12-27
+
 * Fri Aug 30 2013 Parag Nemade <pnemade AT redhat DOT com> - 0.9.20-1
 - Update to 0.9.20 upstream release
 
