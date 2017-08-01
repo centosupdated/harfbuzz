@@ -1,5 +1,5 @@
 Name:           harfbuzz
-Version:        0.9.36
+Version:        1.3.2
 Release:        1%{?dist}
 Summary:        Text shaping library
 
@@ -61,7 +61,8 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 
 
 %files
-%doc NEWS AUTHORS COPYING README
+%license COPYING
+%doc NEWS AUTHORS README
 %{_libdir}/libharfbuzz.so.*
 
 %files devel
@@ -79,6 +80,10 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %{_libdir}/libharfbuzz-icu.so.*
 
 %changelog
+* Mon Oct 17 2016 Kalev Lember <klember@redhat.com> - 1.3.2-1
+- Update to 1.3.2
+- Resolves: #1386994
+
 * Tue Apr 28 2015 Parag Nemade <pnemade AT redhat DOT com> - 0.9.36-1
 - Update to 0.9.36 upstream release
 - Resolves: #1201148
