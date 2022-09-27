@@ -1,11 +1,14 @@
 Name:           harfbuzz
 Version:        2.7.4
-Release:        5%{?dist}
+Release:        8%{?dist}
 Summary:        Text shaping library
 
 License:        MIT
 URL:            https://harfbuzz.github.io/
 Source0:        https://github.com/harfbuzz/harfbuzz/releases/download/%{version}/harfbuzz-%{version}.tar.xz
+
+# Upstream patch https://github.com/harfbuzz/harfbuzz/issues/3557
+Patch0:         CVE-2022-33068-sbix-Limit-glyph-extents.patch
 
 BuildRequires:  cairo-devel
 BuildRequires:  freetype-devel
@@ -88,6 +91,19 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/*.la
 %{_libdir}/libharfbuzz-icu.so.*
 
 %changelog
+* Mon Jul 18 2022 Parag Nemade <pnemade AT redhat DOT com> - 2.7.4-8
+- Resolves:rh#2103849
+- Update tests.yaml
+
+* Mon Jul 18 2022 Parag Nemade <pnemade AT redhat DOT com> - 2.7.4-7
+- Resolves:rh#2103849 CVE-2022-33068
+- Fix Covscan compiler warning for inclusion of parenthesis
+- Update tests.yaml
+
+* Fri Jul 15 2022 Parag Nemade <pnemade AT redhat DOT com> - 2.7.4-6
+- Resolves:rh#2103849 CVE-2022-33068
+  harfbuzz: integer overflow in the component hb-ot-shape-fallback.c
+
 * Mon Aug 09 2021 Mohan Boddu <mboddu@redhat.com> - 2.7.4-5
 - Rebuilt for IMA sigs, glibc 2.34, aarch64 flags
   Related: rhbz#1991688
